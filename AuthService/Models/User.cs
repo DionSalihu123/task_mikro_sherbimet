@@ -1,0 +1,20 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace AuthService.Models
+{
+    public class User
+    {
+        public int Id { get; set; }
+
+        [Required]
+        public string Username { get; set; } = null!;
+
+        [Required]
+        public string PasswordHash { get; set; } = null!;
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public bool IsBlocked { get; set; } = false;
+        public DateTime? BlockedUntil { get; set; }
+    }
+}
